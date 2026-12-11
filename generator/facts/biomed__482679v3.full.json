@@ -1,0 +1,113 @@
+{
+  "paper_id": "biomed__482679v3.full",
+  "topic_one_line": "Whether L-dopa given during cognitive training improves learning and brain plasticity in healthy older adults",
+  "team_speakers": [
+    "PI",
+    "Neuroimaging Postdoc",
+    "Clinical Research Coordinator"
+  ],
+  "methods": [
+    {
+      "name": "L-dopa arm",
+      "kind": "condition"
+    },
+    {
+      "name": "placebo arm",
+      "kind": "condition"
+    },
+    {
+      "name": "latent change score model",
+      "kind": "method"
+    },
+    {
+      "name": "voxel-based morphometry",
+      "kind": "method"
+    },
+    {
+      "name": "HPLC plasma assay",
+      "kind": "method"
+    },
+    {
+      "name": "adaptive working memory training",
+      "kind": "method"
+    }
+  ],
+  "primary_metric": {
+    "name": "standardised group x time effect (SDs)",
+    "higher_better": false,
+    "plausible_range": [
+      -0.6,
+      0.4
+    ],
+    "decimals": 3
+  },
+  "datasets": [
+    "Karolinska RCT cohort (65-75 yr)",
+    "structural MRI grey matter maps",
+    "plasma L-dopa / HVA concentrations",
+    "Karolinska Sleep Questionnaire data",
+    "6-month follow-up cognitive assessments"
+  ],
+  "experiments": [
+    "primary outcome LCS models (spatial & verbal intelligence)",
+    "training progress comparison across tasks",
+    "voxel-based morphometry group x time analysis",
+    "plasma concentration group comparison (HPLC)",
+    "plasma level vs. visuospatial improvement correlation",
+    "6-month follow-up LCS models"
+  ],
+  "quantities": [
+    {
+      "name": "randomised participants",
+      "unit": "participants",
+      "plausible_range": [
+        56,
+        80
+      ]
+    },
+    {
+      "name": "MRI-scanned participants",
+      "unit": "participants",
+      "plausible_range": [
+        45,
+        70
+      ]
+    },
+    {
+      "name": "completed training sessions per participant",
+      "unit": "sessions",
+      "plausible_range": [
+        14,
+        21
+      ]
+    },
+    {
+      "name": "follow-up participants",
+      "unit": "participants",
+      "plausible_range": [
+        40,
+        60
+      ]
+    }
+  ],
+  "resources": [
+    "MRI scanner (Karolinska University Hospital)",
+    "HPLC electrochemical detection system",
+    "R computing environment / lavaan package",
+    "CAT12/SPM12 neuroimaging pipeline",
+    "clinical pharmacy / drug preparation unit"
+  ],
+  "analysis_plan_options": [
+    "run unit-weighted composite linear mixed models only",
+    "run full latent change score models with FIML for primary and secondary outcomes",
+    "run latent change score models plus voxel-based morphometry with 10,000-permutation FWE correction and plasma-level moderation analyses"
+  ],
+  "filler_topics": [
+    "blinding integrity and the orange-juice masking procedure",
+    "accelerated gut absorption explaining rising L-dopa concentrations across sessions",
+    "substantia nigra grey matter changes and what direction of change means",
+    "inverted-U dopamine hypothesis and why healthy aging differs from Parkinson's",
+    "whether to add a no-training control group in the replication",
+    "adverse event rates and tolerability of the 100/25 mg dose in older adults"
+  ]
+}

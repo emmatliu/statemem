@@ -1,0 +1,112 @@
+{
+  "paper_id": "2605.06196v1",
+  "topic_one_line": "Finding and steering a micro-to-macro social-role direction in LLM hidden states",
+  "team_speakers": [
+    "PI",
+    "PhD Student",
+    "Research Engineer"
+  ],
+  "methods": [
+    {
+      "name": "Granularity Axis",
+      "kind": "method"
+    },
+    {
+      "name": "activation steering",
+      "kind": "method"
+    },
+    {
+      "name": "contrast-based axis",
+      "kind": "method"
+    },
+    {
+      "name": "PCA alignment",
+      "kind": "method"
+    },
+    {
+      "name": "Qwen3-8B",
+      "kind": "model"
+    },
+    {
+      "name": "Llama-3.1-8B-Instruct",
+      "kind": "model"
+    }
+  ],
+  "primary_metric": {
+    "name": "granularity_overall (1–5 macro scale)",
+    "higher_better": true,
+    "plausible_range": [
+      1.0,
+      5.0
+    ],
+    "decimals": 2
+  },
+  "datasets": [
+    "91,200 role-conditioned responses corpus",
+    "240 shared extraction questions (Assistant Axis)",
+    "75-role taxonomy dataset",
+    "generic steering prompt set (40 prompts)",
+    "micro-targeted steering prompt set (12 prompts)"
+  ],
+  "experiments": [
+    "PC1 alignment of Granularity Axis",
+    "monotonic projection ordering across L1–L5",
+    "layer-wise stability analysis",
+    "activation steering coefficient sweep",
+    "default assistant placement analysis",
+    "cross-model transfer to Llama"
+  ],
+  "quantities": [
+    {
+      "name": "social roles in taxonomy",
+      "unit": "roles",
+      "plausible_range": [
+        60,
+        100
+      ]
+    },
+    {
+      "name": "total role-conditioned responses",
+      "unit": "responses",
+      "plausible_range": [
+        50000,
+        150000
+      ]
+    },
+    {
+      "name": "prompt variants per role",
+      "unit": "variants",
+      "plausible_range": [
+        3,
+        8
+      ]
+    },
+    {
+      "name": "shared extraction questions",
+      "unit": "questions",
+      "plausible_range": [
+        100,
+        400
+      ]
+    }
+  ],
+  "resources": [
+    "GPU cluster",
+    "gpt-5.4-mini judge API",
+    "gemini-3.1-flash-lite-preview judge API",
+    "role taxonomy annotation pool"
+  ],
+  "analysis_plan_options": [
+    "run representation analysis only on a single layer with no steering",
+    "run full representation plus steering at conservative coefficients on both prompt sets",
+    "run full pipeline with aggressive coefficient sweep, all robustness controls, and human evaluation"
+  ],
+  "filler_topics": [
+    "whether the L4–L5 saturation in projections is a real ceiling or a data artifact",
+    "how to handle role-adherence refusals when scoring responses on the 0–3 scale",
+    "whether the default assistant placement near L3 vs L4 across models affects steering baselines",
+    "choosing the right intervention layer for steering vs the representation target layer",
+    "extending the contrast-and-project pipeline to other graded dimensions like formality or time horizon",
+    "degeneration rates at large steering coefficients and how to filter them cleanly"
+  ]
+}

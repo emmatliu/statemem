@@ -1,0 +1,105 @@
+{
+  "paper_id": "2604.11543",
+  "topic_one_line": "Benchmarking LLMs on generating textual novelty evaluations for academic peer review",
+  "team_speakers": [
+    "PI",
+    "PhD Student",
+    "Research Engineer"
+  ],
+  "methods": [
+    {
+      "name": "Zero-shot prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "Few-shot prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "RAG prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "GPT-4o",
+      "kind": "model"
+    },
+    {
+      "name": "CycleReviewer-70B",
+      "kind": "model"
+    },
+    {
+      "name": "DeepReviewer-14B",
+      "kind": "model"
+    }
+  ],
+  "primary_metric": {
+    "name": "Coverage",
+    "higher_better": true,
+    "plausible_range": [
+      0.0,
+      0.35
+    ],
+    "decimals": 4
+  },
+  "datasets": [
+    "NovBench",
+    "COLING 2020 subset",
+    "EMNLP 2023 OpenReview",
+    "NLPeer",
+    "ACL Rolling Review"
+  ],
+  "experiments": [
+    "Overall model performance across prompting strategies",
+    "Prompt strategy ablation (zero-shot vs few-shot vs RAG)",
+    "Specialized vs general LLM comparison",
+    "Human agreement with automatic metrics",
+    "Memorization and temporal analysis",
+    "Analysis by paper type"
+  ],
+  "quantities": [
+    {
+      "name": "paper-review pairs in benchmark",
+      "unit": "pairs",
+      "plausible_range": [
+        1000,
+        3000
+      ]
+    },
+    {
+      "name": "novelty description sentences per paper",
+      "unit": "sentences",
+      "plausible_range": [
+        3,
+        10
+      ]
+    },
+    {
+      "name": "novelty evaluation items per paper",
+      "unit": "items",
+      "plausible_range": [
+        4,
+        15
+      ]
+    }
+  ],
+  "resources": [
+    "GPU cluster for local LLM inference",
+    "OpenAI API",
+    "HuggingFace model hub",
+    "OpenReview API",
+    "Human annotation pool"
+  ],
+  "analysis_plan_options": [
+    "evaluate on COLING 2020 subset only with zero-shot prompting",
+    "evaluate all general LLMs on full NovBench across three prompting strategies",
+    "evaluate all general and specialized LLMs with full four-dimensional metrics plus human agreement study"
+  ],
+  "filler_topics": [
+    "whether DistAcc or Coverage is the most informative metric for novelty quality",
+    "instruction-following failures in fine-tuned specialized models",
+    "how to set the cosine similarity threshold tau for Coverage",
+    "whether RAG retrieval hurts or helps smaller models",
+    "debate over using distilgpt2 perplexity for the Clarity fluency component",
+    "how to handle reviewer disagreement when constructing gold labels"
+  ]
+}

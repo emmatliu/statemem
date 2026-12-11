@@ -1,0 +1,110 @@
+{
+  "paper_id": "2604.10985v1",
+  "topic_one_line": "How swapping the LLM backbone (LLAMA-1/2/3) in a fixed VLM architecture affects downstream vision-language task performance",
+  "team_speakers": [
+    "PI",
+    "ML Engineer",
+    "Research Scientist"
+  ],
+  "methods": [
+    {
+      "name": "LLAMA-1 backbone",
+      "kind": "model"
+    },
+    {
+      "name": "LLAMA-2 backbone",
+      "kind": "model"
+    },
+    {
+      "name": "LLAMA-3 backbone",
+      "kind": "model"
+    },
+    {
+      "name": "SFT finetuning",
+      "kind": "method"
+    },
+    {
+      "name": "NeVA architecture",
+      "kind": "model"
+    },
+    {
+      "name": "CLIP-ViT encoder",
+      "kind": "condition"
+    }
+  ],
+  "primary_metric": {
+    "name": "accuracy",
+    "higher_better": true,
+    "plausible_range": [
+      55.0,
+      85.0
+    ],
+    "decimals": 1
+  },
+  "datasets": [
+    "ScienceQA",
+    "VQA-Scene",
+    "Seismic",
+    "SciCap"
+  ],
+  "experiments": [
+    "overall accuracy across LLM backbones",
+    "instance-level correlation analysis",
+    "coordinate prediction (Haversine scoring)",
+    "token-level confidence analysis",
+    "layer-wise context vector magnitude",
+    "cosine similarity across decoder layers"
+  ],
+  "quantities": [
+    {
+      "name": "ScienceQA test instances",
+      "unit": "instances",
+      "plausible_range": [
+        1800,
+        2200
+      ]
+    },
+    {
+      "name": "VQA-Scene sample size",
+      "unit": "instances",
+      "plausible_range": [
+        800,
+        1200
+      ]
+    },
+    {
+      "name": "decoder layers analyzed",
+      "unit": "layers",
+      "plausible_range": [
+        28,
+        40
+      ]
+    },
+    {
+      "name": "context vector dimensionality",
+      "unit": "dimensions",
+      "plausible_range": [
+        2048,
+        8192
+      ]
+    }
+  ],
+  "resources": [
+    "GPU cluster (NeMo/NeMo-framework)",
+    "NVIDIA-NeMo codebase",
+    "annotation pool (Seismic SME labels)"
+  ],
+  "analysis_plan_options": [
+    "report only aggregate accuracy per backbone",
+    "add instance-level correlation and confidence scores",
+    "full internal representation analysis with layer-wise magnitudes and cosine similarity"
+  ],
+  "filler_topics": [
+    "whether to add a fourth backbone like Mistral or Qwen for comparison",
+    "whether the CLIP vision encoder is the real bottleneck on Seismic",
+    "why LLAMA-3 is negatively correlated with LLAMA-1/2 at the instance level on VQA-Scene",
+    "the overconfidence problem in LLAMA-1 and LLAMA-2 predictions",
+    "whether SFT is the right post-training method or if RL-based methods would change conclusions",
+    "how to extend the coordinate prediction finding to other structured numerical output tasks"
+  ]
+}

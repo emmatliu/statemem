@@ -1,0 +1,113 @@
+{
+  "paper_id": "biomed__512657v3.full",
+  "topic_one_line": "Losartan (angiotensin II type 1 receptor antagonist) accelerates fear extinction in humans via vmPFC activation and vmPFC-basolateral amygdala coupling",
+  "team_speakers": [
+    "PI",
+    "Postdoc",
+    "PhD Student"
+  ],
+  "methods": [
+    {
+      "name": "losartan 50mg",
+      "kind": "condition"
+    },
+    {
+      "name": "placebo",
+      "kind": "condition"
+    },
+    {
+      "name": "whole-brain GLM",
+      "kind": "method"
+    },
+    {
+      "name": "MVPA threat decoding",
+      "kind": "method"
+    },
+    {
+      "name": "vmPFC ROI analysis",
+      "kind": "method"
+    },
+    {
+      "name": "voxel-wise mediation",
+      "kind": "method"
+    }
+  ],
+  "primary_metric": {
+    "name": "skin conductance response (CS+ minus CS-)",
+    "higher_better": false,
+    "plausible_range": [
+      0.0,
+      1.5
+    ],
+    "decimals": 3
+  },
+  "datasets": [
+    "Pavlovian threat acquisition-extinction fMRI dataset",
+    "SCR psychophysiological recordings",
+    "vmPFC anatomical ROI atlas",
+    "BLA cytoarchitectonic atlas",
+    "ClinicalTrials NCT03396523 trial data"
+  ],
+  "experiments": [
+    "SCR extinction ANOVA (phase x run x treatment)",
+    "whole-brain phase x treatment interaction",
+    "vmPFC ROI stimulus x treatment ANOVA",
+    "MVPA neural threat expression decoding",
+    "voxel-wise mediation of vmPFC on SCR",
+    "vmPFC-BLA functional connectivity analysis"
+  ],
+  "quantities": [
+    {
+      "name": "usable participants",
+      "unit": "subjects",
+      "plausible_range": [
+        50,
+        90
+      ]
+    },
+    {
+      "name": "permutation iterations",
+      "unit": "permutations",
+      "plausible_range": [
+        5000,
+        10000
+      ]
+    },
+    {
+      "name": "bootstrap resamples for mediation",
+      "unit": "resamples",
+      "plausible_range": [
+        5000,
+        10000
+      ]
+    },
+    {
+      "name": "extinction trials per run",
+      "unit": "trials",
+      "plausible_range": [
+        10,
+        30
+      ]
+    }
+  ],
+  "resources": [
+    "Siemens TRIO 3T MRI scanner",
+    "SPM12 software",
+    "FSL Randomise permutation tool",
+    "CANlab Mediation Toolbox",
+    "hospital pharmacy for drug preparation"
+  ],
+  "analysis_plan_options": [
+    "ROI-only analysis with vmPFC mask and SCR ANOVA",
+    "whole-brain GLM plus vmPFC ROI plus functional connectivity",
+    "full pipeline with MVPA decoding, voxel-wise mediation, single-trial analysis, and LOSO-CV"
+  ],
+  "filler_topics": [
+    "whether to include female participants in the next cohort to address the male-only limitation",
+    "optimal timing of losartan administration relative to extinction onset given pharmacodynamic profile",
+    "how to handle dropout and exclusions to maintain counterbalanced treatment groups",
+    "debate over FDR versus FWE correction thresholds for the whole-brain maps",
+    "planning a follow-up extinction recall session to test consolidation effects",
+    "whether to add a higher losartan dose arm or a repeated-dose condition"
+  ]
+}

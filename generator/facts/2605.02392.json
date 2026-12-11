@@ -1,0 +1,113 @@
+{
+  "paper_id": "2605.02392",
+  "topic_one_line": "Fine-grained patent novelty prediction using passage retrieval and LLM workflows over European patent examination records",
+  "team_speakers": [
+    "PI",
+    "NLP Engineer",
+    "Patent Domain Researcher"
+  ],
+  "methods": [
+    {
+      "name": "Single Step Examination",
+      "kind": "method"
+    },
+    {
+      "name": "Hierarchical Examination",
+      "kind": "method"
+    },
+    {
+      "name": "Embedding Similarity baseline",
+      "kind": "method"
+    },
+    {
+      "name": "BERT Classifier",
+      "kind": "model"
+    },
+    {
+      "name": "ROUGE-L baseline",
+      "kind": "method"
+    },
+    {
+      "name": "Logistic Regression baseline",
+      "kind": "method"
+    }
+  ],
+  "primary_metric": {
+    "name": "F1",
+    "higher_better": true,
+    "plausible_range": [
+      0.2,
+      0.75
+    ],
+    "decimals": 3
+  },
+  "datasets": [
+    "FiNE-Patents",
+    "PANORAMA",
+    "CLEF-IP 2012",
+    "CLEF-IP 2013",
+    "NTCIR 2005"
+  ],
+  "experiments": [
+    "Passage retrieval evaluation",
+    "Novel feature identification",
+    "Claim novelty prediction accuracy",
+    "Spurious correlation robustness on adversarial test set",
+    "Cross-dataset analysis",
+    "Fraction of predicted novel claims analysis"
+  ],
+  "quantities": [
+    {
+      "name": "annotated patent claims",
+      "unit": "claims",
+      "plausible_range": [
+        1000,
+        5000
+      ]
+    },
+    {
+      "name": "features per claim",
+      "unit": "features",
+      "plausible_range": [
+        3,
+        12
+      ]
+    },
+    {
+      "name": "cited passages per claim",
+      "unit": "passages",
+      "plausible_range": [
+        2,
+        40
+      ]
+    },
+    {
+      "name": "prior art document paragraphs",
+      "unit": "paragraphs",
+      "plausible_range": [
+        20,
+        300
+      ]
+    }
+  ],
+  "resources": [
+    "GPU cluster for LLM inference",
+    "EPO Publication Server API",
+    "USPTO bulk data dump",
+    "VLM document parser (Qwen3-VL)",
+    "EPO Linked Data service"
+  ],
+  "analysis_plan_options": [
+    "Run claim-level binary novelty prediction only with embedding baselines",
+    "Run all three sub-tasks with both LLM workflows and all baselines on the standard test set",
+    "Run full evaluation including adversarial test set, cross-dataset transfer, and ablations over feature segmentation strategies"
+  ],
+  "filler_topics": [
+    "Reliability and noise in ESOP PDF parsing with the VLM",
+    "Length stratification to remove claim-length spurious correlations",
+    "Extending the pipeline to multi-document prior art settings",
+    "Handling reference numerals and patent numbers as shortcuts",
+    "Coverage of non-EPO and non-USPTO jurisdictions in prior art retrieval",
+    "Data contamination risk from LLMs trained on recent patent publications"
+  ]
+}

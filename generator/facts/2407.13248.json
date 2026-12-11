@@ -1,0 +1,105 @@
+{
+  "paper_id": "2407.13248",
+  "topic_one_line": "Evaluating and improving LLM storytelling via discourse-level analysis of story arcs, turning points, and affective dimensions",
+  "team_speakers": [
+    "PI",
+    "PhD Student",
+    "Annotation Lead"
+  ],
+  "methods": [
+    {
+      "name": "vanilla prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "arc-aware prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "TP-aware prompting",
+      "kind": "condition"
+    },
+    {
+      "name": "GPT-4",
+      "kind": "model"
+    },
+    {
+      "name": "Claude 3 Opus",
+      "kind": "model"
+    },
+    {
+      "name": "Llama3",
+      "kind": "model"
+    }
+  ],
+  "primary_metric": {
+    "name": "turning point identification accuracy",
+    "higher_better": true,
+    "plausible_range": [
+      5,
+      60
+    ],
+    "decimals": 1
+  },
+  "datasets": [
+    "Wikipedia movie synopses",
+    "CMU Movie Summary Corpus",
+    "TRIPOD movie turning points dataset",
+    "ROCStories",
+    "WritingPrompts"
+  ],
+  "experiments": [
+    "human vs. LLM story arc distribution comparison",
+    "turning point position analysis",
+    "arousal and valence curve comparison",
+    "story arc identification benchmark",
+    "turning point identification benchmark",
+    "discourse-aware generation diversity and suspense evaluation"
+  ],
+  "quantities": [
+    {
+      "name": "annotated synopses",
+      "unit": "narratives",
+      "plausible_range": [
+        200,
+        1638
+      ]
+    },
+    {
+      "name": "annotators recruited",
+      "unit": "people",
+      "plausible_range": [
+        8,
+        30
+      ]
+    },
+    {
+      "name": "sentences per synopsis",
+      "unit": "sentences",
+      "plausible_range": [
+        20,
+        60
+      ]
+    }
+  ],
+  "resources": [
+    "OpenAI API",
+    "Anthropic API",
+    "annotation platform (e.g. Prolific/Label Studio)",
+    "NRC-VAD lexicon",
+    "GPU cluster for Llama3 inference"
+  ],
+  "analysis_plan_options": [
+    "automated annotation only with NRC-VAD and GPT-4 labels on a small synopsis subset",
+    "human annotation of turning points and story arcs on ~440 synopses with IAA checks",
+    "full human annotation plus human preference evaluation of generated stories across all discourse dimensions"
+  ],
+  "filler_topics": [
+    "inter-annotator agreement scores and whether Spearman vs. Kappa is the right choice",
+    "whether RLHF is the main cause of LLMs' positive-ending bias",
+    "how to handle synopses where annotators mark multiple or missing turning points",
+    "whether to include well-known movies despite data leakage risk",
+    "tradeoffs between using GPT-4 for automatic annotation vs. crowdsourced human labels",
+    "how story arc diversity metrics should be defined for the generation improvement experiments"
+  ]
+}

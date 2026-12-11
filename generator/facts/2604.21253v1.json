@@ -1,0 +1,105 @@
+{
+  "paper_id": "2604.21253v1",
+  "topic_one_line": "Graph-based narrative planning framework (PLOTTER) that uses event and character graphs with iterative refinement to generate coherent long-form scripts",
+  "team_speakers": [
+    "PI",
+    "PhD Student",
+    "Research Engineer"
+  ],
+  "methods": [
+    {
+      "name": "PLOTTER",
+      "kind": "method"
+    },
+    {
+      "name": "LLM-Plan-Write",
+      "kind": "method"
+    },
+    {
+      "name": "Dramatron",
+      "kind": "method"
+    },
+    {
+      "name": "DOC",
+      "kind": "method"
+    },
+    {
+      "name": "Graph-only no refinement",
+      "kind": "condition"
+    },
+    {
+      "name": "Text-only planning baseline",
+      "kind": "condition"
+    }
+  ],
+  "primary_metric": {
+    "name": "pairwise win rate",
+    "higher_better": true,
+    "plausible_range": [
+      40,
+      100
+    ],
+    "decimals": 0
+  },
+  "datasets": [
+    "WritingPrompts",
+    "ROCStories",
+    "MoPS",
+    "DOC premises",
+    "GPT-4.1 generated premises"
+  ],
+  "experiments": [
+    "LLM pairwise evaluation across backbones",
+    "Human pairwise evaluation",
+    "Ablation on module necessity",
+    "Sensitivity analysis of iteration count K",
+    "Synergy effect of event and character graphs",
+    "Cross-genre generalization analysis"
+  ],
+  "quantities": [
+    {
+      "name": "evaluation premises",
+      "unit": "premises",
+      "plausible_range": [
+        30,
+        100
+      ]
+    },
+    {
+      "name": "refinement iterations K",
+      "unit": "iterations",
+      "plausible_range": [
+        1,
+        10
+      ]
+    },
+    {
+      "name": "human annotators",
+      "unit": "annotators",
+      "plausible_range": [
+        3,
+        10
+      ]
+    }
+  ],
+  "resources": [
+    "GPU cluster",
+    "GPT-4.1 API",
+    "DeepSeek-R1 API",
+    "Qwen3 API",
+    "human annotation pool"
+  ],
+  "analysis_plan_options": [
+    "single backbone quick eval on 20 premises",
+    "three-backbone pairwise eval on 50 premises with LLM judges",
+    "full three-backbone eval with both LLM and human pairwise judgments plus ablations"
+  ],
+  "filler_topics": [
+    "choosing the right number of refinement iterations K without blowing up API costs",
+    "whether the DAG constraint is too strict and blocks valid narrative loops",
+    "how to handle genre-specific edge types beyond Causal, Foreshadowing, and Suspense",
+    "balancing the three critic agents so the Plot Critic doesn't override Character Critic fixes",
+    "debate over using GPT-4.1 as both backbone and judge causing self-preference bias",
+    "whether to expand the premise set beyond 50 to cover more genres robustly"
+  ]
+}
